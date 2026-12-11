@@ -1,0 +1,30 @@
+1:"$Sreact.fragment"
+2:"/gandom-gold/_next/static/chunks/3fl_diwv5x9oa.js"
+3:I[138,["$2"],"Shell"]
+4:I[39756,["$2"],"default"]
+5:I[37457,["$2"],"default"]
+c:"/gandom-gold/_next/static/chunks/0wx7ba_18t_m1.js"
+d:"/gandom-gold/_next/static/chunks/36jiipmk_tr6j.js"
+e:I[7215,["$2","$c","$d"],"Product"]
+f:I[97367,["$2"],"OutletBoundary"]
+10:"$Sreact.suspense"
+13:"ViewportBoundary"
+14:I[97367,["$2"],"$13"]
+15:"MetadataBoundary"
+16:I[97367,["$2"],"$15"]
+17:I[27201,["$2"],"IconMark"]
+:HL["/gandom-gold/_next/static/chunks/2m3x3j742ra_4.css","style"]
+7:X
+a:X
+a:C
+b:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","div",null,{"className":"interior wrap","children":[["$","nav",null,{"className":"breadcrumbs","aria-label":"مسیر صفحه","children":[["$","a",null,{"href":"/gandom-gold/","children":"خانه"}]," /"," ",[["$","a",null,{"href":"/gandom-gold/shop/","children":"فروشگاه"}]," /"," "],"زنجیر روشنا"]}],["$","$Le",null,{"piece":{"id":"chains-roshna","name":"زنجیر روشنا","en":"chains Roshna","group":"chains","label":"زنجیر","art":"piece-72","collection":"heritage","weight":2.32,"karat":18,"material":"آلیاژ طلا","style":"مینیمال","metal":"طلای زرد","occasion":"نامزدی","stone":"ساده","fee":660000,"price":18292000,"related":["chains-avina","chains-mahtab","chains-atrisa"],"description":"طرح مفهومی روشنا با حال‌وهوای مینیمال از کلکسیون میراث پارسی. مشخصات برای مقایسه در ویترین آزمایشی ارائه شده‌اند."}}]]}],[["$","script","script-0",{"src":"/gandom-gold/_next/static/chunks/0wx7ba_18t_m1.js","async":true}],["$","script","script-1",{"src":"/gandom-gold/_next/static/chunks/36jiipmk_tr6j.js","async":true}]],["$","$Lf",null,{"children":["$","$10",null,{"name":"Next.MetadataOutlet","children":"$@11"}]}]]}],"p":"$@12","v":null,"s":"$7"}}]]
+8:[["children",{"s":{"n":"slug","t":"c","k":"product/chains-roshna","s":[]},"h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@9","v":"$a","s":"$7"},"c":"$Qb"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/gandom-gold/_next/static/chunks/2m3x3j742ra_4.css","precedence":"next"}],["$","script","script-0",{"src":"/gandom-gold/_next/static/chunks/3fl_diwv5x9oa.js","async":true}]],["$","html",null,{"lang":"fa","dir":"rtl","children":["$","body",null,{"children":["$","$L3",null,{"children":["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}],"notFound":[["$","section",null,{"className":"wrap interior","children":["$","div",null,{"className":"page-head","children":[["$","h1",null,{"children":"این صفحه پیدا نشد"}],["$","p",null,{"children":"برای ادامه به گالری یا فروشگاه برگردید."}],["$","div",null,{"className":"button-row","children":[["$","a",null,{"href":"/gandom-gold/","className":"button dark","children":"خانه گندم"}],["$","a",null,{"href":"/gandom-gold/shop/","className":"button","children":"فروشگاه"}]]}]]}]}],[]]}]}]}]}]]}],"p":"$@6","v":null,"s":"$7"},"c":"$Q8"},"h":{"r":["$","$1","h",{"children":[null,["$","$L14",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$10",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"زنجیر روشنا | گالری گندم"}],["$","meta","1",{"name":"description","content":"طرح مفهومی روشنا با حال‌وهوای مینیمال از کلکسیون میراث پارسی. مشخصات برای مقایسه در ویترین آزمایشی ارائه شده‌اند."}],["$","meta","2",{"name":"robots","content":"noindex, nofollow"}],["$","link","3",{"rel":"canonical","href":"https://hamidrbi.github.io/gandom-gold/product/chains-roshna/"}],["$","meta","4",{"property":"og:title","content":"زنجیر روشنا | گالری گندم"}],["$","meta","5",{"property":"og:description","content":"طرح مفهومی روشنا با حال‌وهوای مینیمال از کلکسیون میراث پارسی. مشخصات برای مقایسه در ویترین آزمایشی ارائه شده‌اند."}],["$","meta","6",{"property":"og:site_name","content":"گالری طلا و جواهر گندم"}],["$","meta","7",{"property":"og:locale","content":"fa_IR"}],["$","meta","8",{"property":"og:image","content":"https://hamidrbi.github.io/gandom-gold/images/og.webp"}],["$","meta","9",{"property":"og:type","content":"website"}],["$","meta","10",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","11",{"name":"twitter:title","content":"زنجیر روشنا | گالری گندم"}],["$","meta","12",{"name":"twitter:description","content":"طرح مفهومی روشنا با حال‌وهوای مینیمال از کلکسیون میراث پارسی. مشخصات برای مقایسه در ویترین آزمایشی ارائه شده‌اند."}],["$","meta","13",{"name":"twitter:image","content":"https://hamidrbi.github.io/gandom-gold/images/og.webp"}],["$","link","14",{"rel":"icon","href":"/gandom-gold/mark.svg"}],["$","$L17","15",{}]]}]}],null]}],null]}],"p":"$@18","v":null,"s":"$7"}},"u":"$@19","b":"TWAykhI8_ztLZiZSRIuDp"}
+11:null
+7:300
+19:true
+7:C
+9:"$undefined"
+6:"$undefined"
+18:"$undefined"
+12:"$undefined"

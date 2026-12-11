@@ -1,0 +1,5 @@
+:HL["/gandom-gold/_next/static/chunks/2m3x3j742ra_4.css","style"]
+:HC["/",""]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":{"n":"slug","t":"c","k":"product/bracelets-parnian","s":[]},"h":96,"c":"$Q2"}]]
+0:{"b":"TWAykhI8_ztLZiZSRIuDp","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
