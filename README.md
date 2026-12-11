@@ -33,11 +33,11 @@ node scripts/verify-export.mjs
 
 ```powershell
 .\scripts\pages.ps1
-node scripts/verify-export.mjs out /gandom-gold
-node scripts/serve.mjs out 3179 /gandom-gold
+node scripts/verify-export.mjs export-preview /gandom-gold
+node scripts/serve.mjs export-preview 3179 /gandom-gold
 ```
 
-فایل‌های انتشار در out قرار می‌گیرند. تنظیم basePath، اسلش انتهای مسیر و فایل .nojekyll برای کاربرد زیرمسیر GitHub Pages لحاظ شده‌اند. دستورهای این بخش صرفاً خروجی محلی می‌سازند.
+فایل‌های انتشار برای GitHub Pages در export-preview قرار می‌گیرند. تنظیم basePath، اسلش انتهای مسیر و فایل .nojekyll برای کاربرد زیرمسیر GitHub Pages لحاظ شده‌اند. دستورهای این بخش صرفاً خروجی محلی می‌سازند.
 
 ## ساختار
 
