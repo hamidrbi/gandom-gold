@@ -17,9 +17,7 @@ if (paths.length !== 184 || new Set(paths).size !== 184)
   throw new Error("Unexpected route count");
 const assets = (await readdir(root, { recursive: true })).filter(
   (p) =>
-    /\.(webp|svg|woff2?|ttf|css|js|json|glb|gltf|hdr|ico|txt)$/i.test(p) &&
-    !p.includes("__next") &&
-    !p.endsWith("index.txt") &&
+    /\.(webp|svg|woff2?|ttf|css|js|json|glb|gltf|hdr|ico|txt|xml)$/i.test(p) &&
     !p.includes(".well-known"),
 );
 const jobs = [

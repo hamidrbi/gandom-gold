@@ -6,3 +6,6 @@ next-env.d.ts
 *.tsbuildinfo
 test-results/
 playwright-report/
+# Local evidence from public deployment verification
+qa/public-*.json
+qa/public-screenshots/
