@@ -1,6 +1,7 @@
 "use client";
 import Link from "./link";
 import { useEffect, useState } from "react";
+import { useHydrated } from "./use-hydrated";
 import { Cards, Select, copyText, updateList } from "./shop";
 import {
   collections,
@@ -167,6 +168,7 @@ export function Rates() {
   );
 }
 export function Gift() {
+  const hydrated = useHydrated();
   const [person, setPerson] = useState("همسر"),
     [occasion, setOccasion] = useState("تولد"),
     [budget, setBudget] = useState("30000000"),
@@ -257,7 +259,9 @@ export function Gift() {
             ]}
           />
         </div>
-        <button className="button dark spaced">دیدن پیشنهادها</button>
+        <button className="button dark spaced" disabled={!hydrated}>
+          دیدن پیشنهادها
+        </button>
       </form>
       <p className="results" role="status">
         {status}

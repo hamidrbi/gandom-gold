@@ -2,13 +2,26 @@
 import { useEffect, useRef, useState } from "react";
 import { image } from "../lib/catalog";
 import { Select } from "./shop";
+import { useHydrated } from "./use-hydrated";
 const labels = [
   ["0", "انگشتر"],
   ["1", "گردنبند"],
   ["2", "دستبند"],
   ["3", "گوشواره"],
 ];
+async function isSupportedImage(file: File) {
+  if (file.size < 12 || file.size > 10 * 1024 * 1024) return false;
+  const bytes = new Uint8Array(await file.slice(0, 12).arrayBuffer());
+  const png = [137, 80, 78, 71, 13, 10, 26, 10].every((v, i) => bytes[i] === v);
+  const jpeg = bytes[0] === 255 && bytes[1] === 216 && bytes[2] === 255;
+  const webp =
+    String.fromCharCode(...bytes.slice(0, 4)) === "RIFF" &&
+    String.fromCharCode(...bytes.slice(8, 12)) === "WEBP";
+  return png || jpeg || webp;
+}
 export function TryOn() {
+  const hydrated = useHydrated();
+  const fileVersion = useRef(0);
   const [kind, setKind] = useState("0"),
     [personal, setPersonal] = useState<File | null>(null),
     [size, setSize] = useState(27),
@@ -117,17 +130,19 @@ export function TryOn() {
             <input
               type="file"
               accept="image/png,image/jpeg,image/webp"
-              onChange={(e) => {
-                const file = e.target.files?.[0];
+              disabled={!hydrated}
+              onChange={async (e) => {
+                const input = e.currentTarget;
+                const file = input.files?.[0];
                 if (!file) return;
-                if (
-                  !["image/png", "image/jpeg", "image/webp"].includes(
-                    file.type,
-                  ) ||
-                  file.size > 10 * 1024 * 1024
-                ) {
+                const version = ++fileVersion.current;
+                const supported = await isSupportedImage(file).catch(
+                  () => false,
+                );
+                if (version !== fileVersion.current) return;
+                if (!supported) {
                   setError("PNG، JPEG یا WebP تا ۱۰ مگابایت انتخاب کنید.");
-                  e.target.value = "";
+                  input.value = "";
                   return;
                 }
                 setError("");
@@ -163,6 +178,7 @@ export function TryOn() {
           <button
             className="button"
             onClick={() => {
+              fileVersion.current++;
               setPersonal(null);
               setError("");
             }}

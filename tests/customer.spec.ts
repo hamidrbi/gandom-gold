@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { mkdir } from "node:fs/promises";
-const screenshots = "qa/screenshots";
+const screenshots = process.env.QA_SCREENSHOTS || "qa/screenshots";
 test.beforeAll(async () => {
   await mkdir(screenshots, { recursive: true });
 });
@@ -9,8 +9,8 @@ test("gift customer finds, compares, saves and builds an inquiry", async ({
   page,
 }, info) => {
   test.skip(info.project.name !== "desktop");
-  await page.goto("/");
-  await page.locator('main a[href=\"/gift/\"]').click();
+  await page.goto("./");
+  await page.locator('main a[href$=\"/gift/\"]').click();
   await page.getByLabel("بودجه هدیه (تومان)").fill("۲۵۰۰۰۰۰۰");
   await page.getByRole("button", { name: "دیدن پیشنهادها" }).click();
   const offers = page.locator(".product");
@@ -45,7 +45,7 @@ test("gift customer finds, compares, saves and builds an inquiry", async ({
 });
 test("bridal customer assembles and saves a set", async ({ page }, info) => {
   test.skip(info.project.name !== "desktop");
-  await page.goto("/bridal-studio/");
+  await page.goto("./bridal-studio/");
   await page.getByLabel("بودجه عروس (تومان)").fill("۸۰۰۰۰۰۰۰");
   await page.getByLabel("سبک دلخواه").selectOption("کلاسیک");
   await page.getByLabel("سرویس", { exact: true }).selectOption({ index: 1 });
@@ -58,7 +58,7 @@ test("bridal customer assembles and saves a set", async ({ page }, info) => {
     page.getByText("درخواست مشاوره آزمایشی", { exact: false }),
   ).toBeVisible();
   await page.screenshot({ path: screenshots + "/bridal.png", fullPage: true });
-  await page.goto("/saved/");
+  await page.goto("./saved/");
   await expect(
     page.getByRole("heading", { name: "ترکیب طلای عروس" }),
   ).toBeVisible();
@@ -67,7 +67,7 @@ test("budget customer combines localized inputs and the calculator", async ({
   page,
 }, info) => {
   test.skip(info.project.name !== "desktop");
-  await page.goto("/shop/");
+  await page.goto("./shop/");
   await page
     .getByRole("searchbox", { name: "جستجوی محصول", exact: true })
     .fill("  گردنبند  ");
@@ -96,7 +96,7 @@ test("custom name customer changes script, metal and size", async ({
   page,
 }, info) => {
   test.skip(info.project.name !== "desktop");
-  await page.goto("/name-studio/");
+  await page.goto("./name-studio/");
   const name = page.getByLabel("نام فارسی یا انگلیسی");
   await name.fill("آناهیتا");
   await expect(page.locator("foreignObject")).toContainText("آناهیتا");
@@ -110,7 +110,7 @@ test("custom name customer changes script, metal and size", async ({
     path: screenshots + "/name-studio.png",
     fullPage: true,
   });
-  await page.goto("/saved/");
+  await page.goto("./saved/");
   await expect(
     page.getByRole("heading", { name: "پلاک Ariana" }),
   ).toBeVisible();
@@ -119,7 +119,7 @@ test("iPhone WebKit: navigation, filters, zoom, studio, try-on and inquiry", asy
   page,
 }, info) => {
   test.skip(info.project.name !== "iphone-13");
-  await page.goto("/");
+  await page.goto("./");
   await page.getByRole("button", { name: "باز کردن منو" }).click();
   await expect(page.getByRole("dialog", { name: "منوی گالری" })).toBeVisible();
   await page.getByRole("button", { name: "بستن" }).click();
@@ -140,7 +140,7 @@ test("iPhone WebKit: navigation, filters, zoom, studio, try-on and inquiry", asy
     .click();
   await page.getByRole("link", { name: "لیست استعلام" }).click();
   await expect(page.locator("pre")).toContainText("انگشتر");
-  await page.goto("/studio/");
+  await page.goto("./studio/");
   await page.evaluate(() => document.fonts.ready);
   await page.getByRole("button", { name: "فعال‌سازی سه‌بعدی" }).tap();
   await expect
@@ -162,7 +162,7 @@ test("iPhone WebKit: navigation, filters, zoom, studio, try-on and inquiry", asy
       await page.mouse.up();
     }
   }
-  await page.goto("/try-on/");
+  await page.goto("./try-on/");
   await page.getByLabel("زیورآلات").selectOption("2");
   await expect(
     page.getByRole("button", { name: "دریافت تصویر" }),
@@ -192,10 +192,10 @@ test("slow network, CPU throttling, and unavailable WebGL retain entry points", 
       return Reflect.apply(original, this, [type, ...args]);
     } as typeof original;
   });
-  await page.goto("/", { waitUntil: "domcontentloaded" });
+  await page.goto("./", { waitUntil: "domcontentloaded" });
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   await expect(page.getByRole("link", { name: "ورود به گالری" })).toBeVisible();
-  await page.goto("/studio/");
+  await page.goto("./studio/");
   await page.evaluate(() => document.fonts.ready);
   await page.getByRole("button", { name: "فعال‌سازی سه‌بعدی" }).click();
   await expect(page.getByRole("status")).toContainText(
@@ -206,7 +206,7 @@ test("hurried visitor finds the gallery, shop, budget and phone", async ({
   page,
 }, info) => {
   test.skip(info.project.name !== "desktop");
-  await page.goto("/");
+  await page.goto("./");
   await expect(page.getByText("گالری طلا و جواهر گندم · شاهرود")).toBeVisible();
   await expect(page.getByRole("link", { name: "ورود به گالری" })).toBeVisible();
   await expect(page.locator('a[href^="tel:"]').first()).toBeAttached();
@@ -219,7 +219,7 @@ test("owner review: concept labels and contact; desktop and mobile layout", asyn
 }, info) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
-  await page.goto("/");
+  await page.goto("./");
   await page.evaluate(() => document.fonts.ready);
   await page.screenshot({
     path: screenshots + "/home-" + info.project.name + ".png",
@@ -244,7 +244,7 @@ test("owner review: concept labels and contact; desktop and mobile layout", asyn
     );
   if (info.project.name === "desktop")
     expect(new Set(tops.map((n) => n.height)).size).toBe(1);
-  await page.goto("/contact/");
+  await page.goto("./contact/");
   await expect(
     page.getByText("شاهرود، بازار سرپوشیده، ابتدای بازار، پلاک ۳").first(),
   ).toBeVisible();
@@ -252,7 +252,7 @@ test("owner review: concept labels and contact; desktop and mobile layout", asyn
 });
 test("interaction and accessibility smoke checks", async ({ page }, info) => {
   test.skip(info.project.name !== "desktop");
-  await page.goto("/");
+  await page.goto("./");
   for (let i = 0; i < 3; i++) {
     await page.getByRole("button", { name: "باز کردن منو" }).click();
     await page.keyboard.press("Escape");
@@ -270,7 +270,7 @@ test("interaction and accessibility smoke checks", async ({ page }, info) => {
         .analyze()
     ).violations.map((v) => v.id),
   ).toEqual([]);
-  await page.goto("/studio/");
+  await page.goto("./studio/");
   await page.evaluate(() => document.fonts.ready);
   await page.getByRole("button", { name: "فعال‌سازی سه‌بعدی" }).click();
   await expect(page.locator(".studio-preview canvas")).toBeVisible({
@@ -286,7 +286,7 @@ test("interaction and accessibility smoke checks", async ({ page }, info) => {
     fullPage: true,
     animations: "disabled",
   });
-  await page.goto("/try-on/");
+  await page.goto("./try-on/");
   await page.getByLabel("زیورآلات").selectOption("1");
   await page.getByLabel("تصویر شخصی").setInputFiles("public/images/try-1.webp");
   await page.getByLabel("اندازه", { exact: true }).fill("40");
@@ -297,7 +297,7 @@ test("bug hunt: compare capacity, empty search, stored-state failure, history, a
   context,
 }, info) => {
   test.skip(info.project.name !== "desktop");
-  await page.goto("/shop/");
+  await page.goto("./shop/");
   for (let i = 0; i < 5; i++)
     await page
       .locator(".product")
@@ -307,7 +307,7 @@ test("bug hunt: compare capacity, empty search, stored-state failure, history, a
   await expect(
     page.getByText("حداکثر چهار محصول برای مقایسه انتخاب کنید.").last(),
   ).toBeVisible();
-  await page.goto("/compare/");
+  await page.goto("./compare/");
   await expect(page.locator(".list-item")).toHaveCount(4);
   await page.goBack();
   await page
@@ -318,7 +318,7 @@ test("bug hunt: compare capacity, empty search, stored-state failure, history, a
       .getByRole("status", { name: "" })
       .filter({ hasText: "محصولی با این انتخاب‌ها" }),
   ).toBeVisible();
-  await page.goto("/try-on/");
+  await page.goto("./try-on/");
   await page
     .getByLabel("تصویر شخصی")
     .setInputFiles({
@@ -337,7 +337,7 @@ test("bug hunt: compare capacity, empty search, stored-state failure, history, a
       },
     });
   });
-  await isolated.goto("/wishlist/");
+  await isolated.goto("./wishlist/");
   await expect(
     isolated.getByText("هنوز انتخابی ذخیره نشده است."),
   ).toBeVisible();

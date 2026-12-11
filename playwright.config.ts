@@ -7,7 +7,10 @@ export default defineConfig({
   workers: 2,
   timeout: 60000,
   use: {
-    baseURL: process.env.QA_SITE || "http://127.0.0.1:3177",
+    baseURL: (process.env.QA_SITE || "http://127.0.0.1:3177").replace(
+      /\/?$/,
+      "/",
+    ),
     trace: "retain-on-failure",
     reducedMotion: "reduce",
     actionTimeout: 12000,
